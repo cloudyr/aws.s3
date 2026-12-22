@@ -20,7 +20,7 @@ object_size(object, bucket, ...)
 \item{\dots}{Additional arguments passed to \code{\link{s3HTTP}}.}
 }
 \value{
-\code{head_object} returns a logical. \code{object_exists} returns \code{TRUE} if bucket exists and is accessible, else \code{FALSE}. \code{object_size} returns an integer, which is \code{NA} if the request fails.
+\code{head_object} returns a logical. \code{object_exists} returns \code{TRUE} if bucket exists and is accessible, else \code{FALSE}. \code{object_size} returns a numeric value, which is \code{NA} if the request fails.
 }
 \description{
 Check if an object from an S3 bucket exists. To retrieve the object, see \code{\link{get_object}}

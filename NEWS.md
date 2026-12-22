@@ -30,6 +30,9 @@
   chunk) if multiple fetches were required and the response included
   the `NextMarker` entry (#414)
 
+* `object_size` now returns a numeric (`double`) value instead of an
+  integer so objects larger than 2 GiB do not coerce to `NA` (#420)
+
 
 # aws.s3 0.3.21
 
