@@ -27,7 +27,7 @@
 #'   # get the object
 #'   get_object("s3://myexamplebucket/mtcars")
 #' }
-#' @return \code{head_object} returns a logical. \code{object_exists} returns \code{TRUE} if bucket exists and is accessible, else \code{FALSE}. \code{object_size} returns an integer, which is \code{NA} if the request fails.
+#' @return \code{head_object} returns a logical. \code{object_exists} returns \code{TRUE} if bucket exists and is accessible, else \code{FALSE}. \code{object_size} returns a numeric value, which is \code{NA} if the request fails.
 #' @references \href{https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html}{API Documentation: HEAD Object}
 #' @seealso \code{\link{bucket_exists}}, \code{\link{get_object}}, \code{\link{put_object}}, \code{\link{delete_object}}
 #' @export
@@ -63,8 +63,8 @@ object_size <- function(object, bucket, ...) {
     object <- get_objectkey(object)
     r <- head_object(object, bucket, ...)
     if (isTRUE(r)) {
-        as.integer(attr(r, "content-length"))
+        as.numeric(attr(r, "content-length"))
     } else {
-        NA_integer_
+        NA_real_
     }
 }
